@@ -260,30 +260,30 @@
         </nav>
 
         <!-- Mobile Hamburger Button -->
-        <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-xl bg-slate-800 text-white hover:bg-red-600 transition-colors focus:outline-none" aria-label="Toggle menu">
-          <i id="mobile-menu-icon" class="fa-solid fa-bars text-xl"></i>
+        <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="md:hidden w-11 h-11 shrink-0 rounded-full bg-red-600 text-white shadow-lg shadow-red-600/30 ring-2 ring-white/20 flex items-center justify-center hover:bg-red-500 active:scale-95 transition-all focus:outline-none" aria-label="Toggle menu">
+          <i id="mobile-menu-icon" class="fa-solid fa-bars text-lg leading-none"></i>
         </button>
       </div>
     </div>
 
     <!-- Mobile Navigation Drawer -->
     <div id="mobile-menu" class="hidden md:hidden bg-slate-900 border-t border-slate-800 px-4 pt-2 pb-5 space-y-2 shadow-2xl">
-      <button onclick="navigateTo('home'); toggleMobileMenu()" data-nav="home" class="mobile-nav-link w-full text-left px-4 py-3 rounded-xl font-semibold text-sm flex items-center gap-3 bg-red-600 text-white">
+      <button onclick="navigateTo('home')" data-nav="home" class="mobile-nav-link w-full text-left px-4 py-3 rounded-xl font-semibold text-sm flex items-center gap-3 bg-red-600 text-white">
         <i class="fa-solid fa-house w-5"></i> Home
       </button>
-      <button onclick="navigateTo('work'); toggleMobileMenu()" data-nav="work" class="mobile-nav-link w-full text-left px-4 py-3 rounded-xl font-semibold text-sm flex items-center gap-3 text-slate-200 hover:bg-slate-800">
+      <button onclick="navigateTo('work')" data-nav="work" class="mobile-nav-link w-full text-left px-4 py-3 rounded-xl font-semibold text-sm flex items-center gap-3 text-slate-200 hover:bg-slate-800">
         <i class="fa-solid fa-folder-open w-5"></i> My Work
       </button>
-      <button onclick="navigateTo('services'); toggleMobileMenu()" data-nav="services" class="mobile-nav-link w-full text-left px-4 py-3 rounded-xl font-semibold text-sm flex items-center gap-3 text-slate-200 hover:bg-slate-800">
+      <button onclick="navigateTo('services')" data-nav="services" class="mobile-nav-link w-full text-left px-4 py-3 rounded-xl font-semibold text-sm flex items-center gap-3 text-slate-200 hover:bg-slate-800">
         <i class="fa-solid fa-wand-magic-sparkles w-5"></i> Services
       </button>
-      <button onclick="navigateTo('about'); toggleMobileMenu()" data-nav="about" class="mobile-nav-link w-full text-left px-4 py-3 rounded-xl font-semibold text-sm flex items-center gap-3 text-slate-200 hover:bg-slate-800">
+      <button onclick="navigateTo('about')" data-nav="about" class="mobile-nav-link w-full text-left px-4 py-3 rounded-xl font-semibold text-sm flex items-center gap-3 text-slate-200 hover:bg-slate-800">
         <i class="fa-solid fa-user-tie w-5"></i> About
       </button>
-      <button onclick="navigateTo('faq'); toggleMobileMenu()" data-nav="faq" class="mobile-nav-link w-full text-left px-4 py-3 rounded-xl font-semibold text-sm flex items-center gap-3 text-slate-200 hover:bg-slate-800">
+      <button onclick="navigateTo('faq')" data-nav="faq" class="mobile-nav-link w-full text-left px-4 py-3 rounded-xl font-semibold text-sm flex items-center gap-3 text-slate-200 hover:bg-slate-800">
         <i class="fa-solid fa-circle-question w-5"></i> FAQ
       </button>
-      <button onclick="navigateTo('contact'); toggleMobileMenu()" data-nav="contact" class="mobile-nav-link w-full text-left px-4 py-3 rounded-xl font-semibold text-sm flex items-center gap-3 text-slate-200 hover:bg-slate-800">
+      <button onclick="navigateTo('contact')" data-nav="contact" class="mobile-nav-link w-full text-left px-4 py-3 rounded-xl font-semibold text-sm flex items-center gap-3 text-slate-200 hover:bg-slate-800">
         <i class="fa-solid fa-envelope w-5"></i> Contact
       </button>
     </div>
@@ -1515,7 +1515,7 @@
       if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
         mobileMenu.classList.add('hidden');
         const menuIcon = document.getElementById('mobile-menu-icon');
-        if (menuIcon) menuIcon.className = 'fa-solid fa-bars text-xl';
+        if (menuIcon) menuIcon.className = 'fa-solid fa-bars text-lg leading-none';
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -1525,7 +1525,7 @@
       const menu = document.getElementById('mobile-menu');
       const icon = document.getElementById('mobile-menu-icon');
       const isHidden = menu.classList.toggle('hidden');
-      icon.className = isHidden ? 'fa-solid fa-bars text-xl' : 'fa-solid fa-xmark text-xl';
+      icon.className = isHidden ? 'fa-solid fa-bars text-lg leading-none' : 'fa-solid fa-xmark text-lg leading-none';
     }
 
     // Folder Filter for My Work
