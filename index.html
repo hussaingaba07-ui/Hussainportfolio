@@ -1062,11 +1062,11 @@
   </div>
 
   <!-- ==================== FLOATING QUICK-ACTION BAR ==================== -->
-  <div class="fixed bottom-5 right-5 z-40 flex flex-col gap-3">
-    <button onclick="openEmailApp('Portfolio Inquiry', 'Assalam-o-Alaikum Hussain,\n\nI visited your portfolio website and would like to discuss an opportunity.')" title="Direct Email" class="w-13 h-13 p-3.5 rounded-full bg-red-600 hover:bg-red-500 text-white shadow-2xl shadow-red-600/40 hover:scale-110 transition-transform flex items-center justify-center">
+  <div class="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40 flex flex-col gap-2.5 sm:gap-3">
+    <button onclick="openEmailApp('Portfolio Inquiry', 'Assalam-o-Alaikum Hussain,\n\nI visited your portfolio website and would like to discuss an opportunity.')" title="Direct Email" class="w-12 h-12 sm:w-14 sm:h-14 p-3.5 rounded-full bg-red-600 hover:bg-red-500 text-white shadow-2xl shadow-red-600/40 hover:scale-110 transition-transform flex items-center justify-center">
       <i class="fa-solid fa-envelope text-xl"></i>
     </button>
-    <button onclick="openWhatsAppChat('Assalam-o-Alaikum Hussain! I visited your portfolio website and would like to connect.')" title="Chat on WhatsApp" class="w-13 h-13 p-3.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white shadow-2xl shadow-emerald-600/40 hover:scale-110 transition-transform flex items-center justify-center">
+    <button onclick="openWhatsAppChat('Assalam-o-Alaikum Hussain! I visited your portfolio website and would like to connect.')" title="Chat on WhatsApp" class="w-12 h-12 sm:w-14 sm:h-14 p-3.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white shadow-2xl shadow-emerald-600/40 hover:scale-110 transition-transform flex items-center justify-center">
       <i class="fa-brands fa-whatsapp text-2xl"></i>
     </button>
   </div>
@@ -1511,6 +1511,12 @@
         }
       });
 
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+        mobileMenu.classList.add('hidden');
+        const menuIcon = document.getElementById('mobile-menu-icon');
+        if (menuIcon) menuIcon.className = 'fa-solid fa-bars text-xl';
+      }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -1753,7 +1759,9 @@
       lastPreparedMessage = `Assalam-o-Alaikum Hussain,\n\n*Name:* ${name}\n*Email:* ${email}\n*Phone/WhatsApp:* ${phone}\n*Service/Role:* ${service}\n\n*Message:*\n${message}`;
 
       document.getElementById('contact-summary-preview').textContent = lastPreparedMessage;
-      document.getElementById('contact-confirmation').classList.remove('hidden');
+      const confirmation = document.getElementById('contact-confirmation');
+      confirmation.classList.remove('hidden');
+      confirmation.scrollIntoView({ behavior: 'smooth', block: 'center' });
       showToast('Message ready! Choose WhatsApp or Email below.');
       e.target.reset();
     }
