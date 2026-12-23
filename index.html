@@ -1,0 +1,1867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hussain Ali Gaba — Social Media Manager, Graphic Designer & AI Video Creator</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- Google Fonts: Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              dark: '#0f172a',
+              darker: '#111827',
+              red: '#dc2626',
+              redLight: '#ef4444',
+              white: '#ffffff',
+              light: '#f8fafc',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Global Smooth Styling */
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+
+    /* Page View Transitions */
+    .page-view {
+      display: none;
+      animation: pageFadeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .page-view.active {
+      display: block;
+    }
+    @keyframes pageFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* 3D Perspective Container */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+
+    /* 3D Interactive Tilt Cards */
+    .tilt-card {
+      transform-style: preserve-3d;
+      transition: transform 0.25s ease-out, box-shadow 0.25s ease-out;
+      will-change: transform;
+    }
+    .tilt-card:hover {
+      box-shadow: 0 20px 35px -12px rgba(220, 38, 38, 0.18), 0 8px 16px -6px rgba(15, 23, 42, 0.12);
+    }
+    .tilt-inner {
+      transform: translateZ(12px);
+    }
+
+    /* Floating 3D Shapes in Hero */
+    @keyframes float3D {
+      0%, 100% {
+        transform: translateY(0px) rotateX(1.5deg) rotateY(-1.5deg) rotateZ(0deg);
+      }
+      50% {
+        transform: translateY(-8px) rotateX(-1deg) rotateY(1.5deg) rotateZ(0.5deg);
+      }
+    }
+    @keyframes float3DSlow {
+      0%, 100% {
+        transform: translateY(0px) rotateX(-1.5deg) rotateY(1.5deg);
+      }
+      50% {
+        transform: translateY(7px) rotateX(1deg) rotateY(-1.5deg);
+      }
+    }
+    .animate-float-3d {
+      animation: float3D 6s ease-in-out infinite;
+    }
+    .animate-float-3d-slow {
+      animation: float3DSlow 8s ease-in-out infinite;
+    }
+
+    /* Subtle Geometric Background Grid */
+    .bg-grid-pattern {
+      background-image: radial-gradient(rgba(15, 23, 42, 0.08) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    /* Modal Animation */
+    .modal-backdrop {
+      animation: fadeInBg 0.25s ease-out forwards;
+    }
+    .modal-content {
+      animation: zoomInModal 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes fadeInBg {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes zoomInModal {
+      from { opacity: 0; transform: scale(0.92) translateY(16px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #dc2626;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #b91c1c;
+    }
+
+    /* Custom Unique Desktop Cursor */
+    @media (hover: hover) and (pointer: fine) {
+      body, a, button, input, select, textarea, .tilt-card {
+        cursor: none !important;
+      }
+      #custom-cursor-dot {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 8px;
+        height: 8px;
+        background-color: #dc2626;
+        border-radius: 9999px;
+        pointer-events: none;
+        z-index: 9999;
+        transform: translate(-50%, -50%);
+        transition: transform 0.08s ease-out, background-color 0.2s ease;
+        box-shadow: 0 0 10px rgba(220, 38, 38, 0.7);
+      }
+      #custom-cursor-ring {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 34px;
+        height: 34px;
+        border: 2px solid rgba(220, 38, 38, 0.75);
+        border-radius: 9999px;
+        pointer-events: none;
+        z-index: 9998;
+        transform: translate(-50%, -50%);
+        transition: width 0.2s ease, height 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+      }
+      #custom-cursor-ring.hover-active {
+        width: 52px;
+        height: 52px;
+        background-color: rgba(220, 38, 38, 0.14);
+        border-color: #ef4444;
+      }
+      #custom-cursor-dot.hover-active {
+        background-color: #0f172a;
+        box-shadow: 0 0 0 2px #ef4444;
+      }
+    }
+    @media (hover: none), (pointer: coarse) {
+      #custom-cursor-dot,
+      #custom-cursor-ring {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+  <!-- Unique Custom Desktop Cursor Elements -->
+  <div id="custom-cursor-dot"></div>
+  <div id="custom-cursor-ring"></div>
+
+  <!-- ==================== NAVIGATION BAR ==================== -->
+  <header class="sticky top-0 z-50 bg-slate-900/95 backdrop-blur-md text-white border-b border-red-600/40 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20">
+        <!-- Brand Logo -->
+        <button onclick="navigateTo('home')" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-red-600 to-red-500 flex items-center justify-center font-black text-white text-lg shadow-lg shadow-red-600/30 group-hover:scale-105 transition-transform">
+            HG
+          </div>
+          <div class="text-left leading-tight">
+            <div class="font-extrabold text-base md:text-lg tracking-tight text-white">Hussain Ali Gaba</div>
+            <div class="text-[10px] md:text-xs font-medium text-red-400 uppercase tracking-wider">SMM • Designer • AI Video</div>
+          </div>
+        </button>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-1 lg:gap-2">
+          <button onclick="navigateTo('home')" data-nav="home" class="nav-link px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-200 bg-red-600 text-white shadow-md shadow-red-600/20">
+            <i class="fa-solid fa-house mr-1.5 text-xs"></i>Home
+          </button>
+
+          <!-- My Work Dropdown on Hover (Desktop) -->
+          <div class="relative group">
+            <button onclick="navigateTo('work')" data-nav="work" class="nav-link px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-200 text-slate-200 hover:bg-slate-800 hover:text-white flex items-center gap-1.5">
+              <i class="fa-solid fa-folder-open text-xs"></i>
+              <span>My Work</span>
+              <i class="fa-solid fa-chevron-down text-[10px] opacity-75 transition-transform duration-200 group-hover:rotate-180"></i>
+            </button>
+            <div class="invisible opacity-0 translate-y-2 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 absolute left-0 top-full pt-2 w-60 z-50">
+              <div class="bg-slate-900 border border-slate-700/80 rounded-2xl shadow-2xl p-2 space-y-1">
+                <button onclick="navigateTo('work'); filterWork('nexus-videos')" class="w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-200 hover:bg-red-600 hover:text-white transition-colors flex items-center gap-2.5">
+                  <i class="fa-solid fa-video w-4 text-center text-red-400"></i> Nexus Videos (5)
+                </button>
+                <button onclick="navigateTo('work'); filterWork('khi-toons')" class="w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-200 hover:bg-red-600 hover:text-white transition-colors flex items-center gap-2.5">
+                  <i class="fa-solid fa-masks-theater w-4 text-center text-red-400"></i> KHI TOONS PK (4)
+                </button>
+                <button onclick="navigateTo('work'); filterWork('zelvix')" class="w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-200 hover:bg-red-600 hover:text-white transition-colors flex items-center gap-2.5">
+                  <i class="fa-solid fa-layer-group w-4 text-center text-red-400"></i> Zelvix Tech
+                </button>
+                <button onclick="navigateTo('work'); filterWork('nexus-graphics')" class="w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-200 hover:bg-red-600 hover:text-white transition-colors flex items-center gap-2.5">
+                  <i class="fa-solid fa-image w-4 text-center text-red-400"></i> Nexus Posts &amp; Highlights
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <button onclick="navigateTo('services')" data-nav="services" class="nav-link px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-200 text-slate-200 hover:bg-slate-800 hover:text-white">
+            <i class="fa-solid fa-wand-magic-sparkles mr-1.5 text-xs"></i>Services
+          </button>
+          <button onclick="navigateTo('about')" data-nav="about" class="nav-link px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-200 text-slate-200 hover:bg-slate-800 hover:text-white">
+            <i class="fa-solid fa-user-tie mr-1.5 text-xs"></i>About
+          </button>
+          <button onclick="navigateTo('faq')" data-nav="faq" class="nav-link px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-200 text-slate-200 hover:bg-slate-800 hover:text-white">
+            <i class="fa-solid fa-circle-question mr-1.5 text-xs"></i>FAQ
+          </button>
+          <button onclick="navigateTo('contact')" data-nav="contact" class="nav-link px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-200 text-slate-200 hover:bg-slate-800 hover:text-white">
+            <i class="fa-solid fa-envelope mr-1.5 text-xs"></i>Contact
+          </button>
+        </nav>
+
+        <!-- Mobile Hamburger Button -->
+        <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-xl bg-slate-800 text-white hover:bg-red-600 transition-colors focus:outline-none" aria-label="Toggle menu">
+          <i id="mobile-menu-icon" class="fa-solid fa-bars text-xl"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden bg-slate-900 border-t border-slate-800 px-4 pt-2 pb-5 space-y-2 shadow-2xl">
+      <button onclick="navigateTo('home'); toggleMobileMenu()" data-nav="home" class="mobile-nav-link w-full text-left px-4 py-3 rounded-xl font-semibold text-sm flex items-center gap-3 bg-red-600 text-white">
+        <i class="fa-solid fa-house w-5"></i> Home
+      </button>
+      <button onclick="navigateTo('work'); toggleMobileMenu()" data-nav="work" class="mobile-nav-link w-full text-left px-4 py-3 rounded-xl font-semibold text-sm flex items-center gap-3 text-slate-200 hover:bg-slate-800">
+        <i class="fa-solid fa-folder-open w-5"></i> My Work
+      </button>
+      <button onclick="navigateTo('services'); toggleMobileMenu()" data-nav="services" class="mobile-nav-link w-full text-left px-4 py-3 rounded-xl font-semibold text-sm flex items-center gap-3 text-slate-200 hover:bg-slate-800">
+        <i class="fa-solid fa-wand-magic-sparkles w-5"></i> Services
+      </button>
+      <button onclick="navigateTo('about'); toggleMobileMenu()" data-nav="about" class="mobile-nav-link w-full text-left px-4 py-3 rounded-xl font-semibold text-sm flex items-center gap-3 text-slate-200 hover:bg-slate-800">
+        <i class="fa-solid fa-user-tie w-5"></i> About
+      </button>
+      <button onclick="navigateTo('faq'); toggleMobileMenu()" data-nav="faq" class="mobile-nav-link w-full text-left px-4 py-3 rounded-xl font-semibold text-sm flex items-center gap-3 text-slate-200 hover:bg-slate-800">
+        <i class="fa-solid fa-circle-question w-5"></i> FAQ
+      </button>
+      <button onclick="navigateTo('contact'); toggleMobileMenu()" data-nav="contact" class="mobile-nav-link w-full text-left px-4 py-3 rounded-xl font-semibold text-sm flex items-center gap-3 text-slate-200 hover:bg-slate-800">
+        <i class="fa-solid fa-envelope w-5"></i> Contact
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT AREA ==================== -->
+  <main class="flex-grow">
+
+    <!-- ========================================================= -->
+    <!-- PAGE 1: HOME                                              -->
+    <!-- ========================================================= -->
+    <section id="page-home" class="page-view active">
+      <!-- Hero Banner -->
+      <div class="relative bg-slate-900 text-white overflow-hidden">
+        <!-- Decorative 3D Geometric Background Shapes -->
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-red-600/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-32 -left-24 w-80 h-80 bg-red-500/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="hidden lg:block absolute top-16 right-20 w-24 h-24 border-2 border-red-500/30 rounded-2xl animate-float-3d pointer-events-none"></div>
+        <div class="hidden lg:block absolute bottom-20 right-1/3 w-16 h-16 bg-red-600/20 backdrop-blur-sm border border-red-500/40 rounded-xl animate-float-3d-slow pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 lg:py-28 relative z-10">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <!-- Hero Text -->
+            <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+              <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-red-600/20 border border-red-500/40 text-red-400 text-xs sm:text-sm font-semibold">
+                <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+                Available for Karachi On-Site &amp; Remote Work
+              </div>
+
+              <h1 class="text-3xl sm:text-4xl md:text-5xl xl:text-6xl font-black tracking-tight leading-tight">
+                Hussain Ali Gaba <span class="text-red-500">—</span>
+                <span class="block text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-200 to-red-400 mt-1">
+                  Social Media Manager, Graphic Designer &amp; AI Video Creator
+                </span>
+              </h1>
+
+              <p class="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                Managing 2 brands (<strong class="text-white">Nexus Publishing House</strong> &amp; <strong class="text-white">Zelvix Tech</strong>) | Karachi, Pakistan (On-site &amp; Remote)
+              </p>
+
+              <!-- CTA Buttons -->
+              <div class="flex flex-col sm:flex-row flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
+                <button onclick="navigateTo('work')" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-red-600 hover:bg-red-500 text-white font-bold text-sm sm:text-base shadow-xl shadow-red-600/30 hover:-translate-y-1 transition-all duration-200 flex items-center justify-center gap-2">
+                  <i class="fa-solid fa-folder-open"></i> View My Work
+                </button>
+                <button onclick="openInquiryModal('General Inquiry / Hire Me')" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-white hover:bg-slate-100 text-slate-900 font-bold text-sm sm:text-base shadow-lg hover:-translate-y-1 transition-all duration-200 flex items-center justify-center gap-2">
+                  <i class="fa-solid fa-briefcase text-red-600"></i> Hire Me Now
+                </button>
+                <button onclick="openWhatsAppChat('Assalam-o-Alaikum Hussain! I visited your portfolio and would like to discuss a project.')" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm sm:text-base shadow-lg shadow-emerald-600/25 hover:-translate-y-1 transition-all duration-200 flex items-center justify-center gap-2">
+                  <i class="fa-brands fa-whatsapp text-lg"></i> Chat on WhatsApp
+                </button>
+              </div>
+            </div>
+
+            <!-- 3D Floating Stat Cards Grid -->
+            <div class="lg:col-span-5 perspective-1000">
+              <div class="grid grid-cols-2 gap-4 sm:gap-5">
+                <!-- Stat Card 1 -->
+                <div class="tilt-card animate-float-3d bg-slate-800/90 border border-slate-700 hover:border-red-500 rounded-2xl p-5 sm:p-6 shadow-2xl">
+                  <div class="tilt-inner">
+                    <div class="w-11 h-11 rounded-xl bg-red-600/20 text-red-500 flex items-center justify-center text-xl mb-3">
+                      <i class="fa-solid fa-briefcase"></i>
+                    </div>
+                    <div class="text-2xl sm:text-3xl font-black text-white">1 Year</div>
+                    <div class="text-xs sm:text-sm text-slate-400 font-medium mt-1">Experience in Digital &amp; Social</div>
+                  </div>
+                </div>
+
+                <!-- Stat Card 2 -->
+                <div class="tilt-card animate-float-3d-slow bg-red-600 border border-red-500 rounded-2xl p-5 sm:p-6 shadow-2xl shadow-red-600/30 mt-6">
+                  <div class="tilt-inner">
+                    <div class="w-11 h-11 rounded-xl bg-white/20 text-white flex items-center justify-center text-xl mb-3">
+                      <i class="fa-solid fa-layer-group"></i>
+                    </div>
+                    <div class="text-2xl sm:text-3xl font-black text-white">2 Brands</div>
+                    <div class="text-xs sm:text-sm text-red-100 font-medium mt-1">Managed (Remote &amp; Freelance)</div>
+                  </div>
+                </div>
+
+                <!-- Stat Card 3 -->
+                <div class="tilt-card animate-float-3d-slow bg-white text-slate-900 border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-2xl">
+                  <div class="tilt-inner">
+                    <div class="w-11 h-11 rounded-xl bg-slate-900 text-white flex items-center justify-center text-xl mb-3">
+                      <i class="fa-solid fa-cubes"></i>
+                    </div>
+                    <div class="text-2xl sm:text-3xl font-black text-slate-900">3-in-1</div>
+                    <div class="text-xs sm:text-sm text-slate-600 font-medium mt-1">Creative Role (SMM + Design + AI)</div>
+                  </div>
+                </div>
+
+                <!-- Stat Card 4 -->
+                <div class="tilt-card animate-float-3d bg-slate-800/90 border border-slate-700 hover:border-red-500 rounded-2xl p-5 sm:p-6 shadow-2xl mt-6">
+                  <div class="tilt-inner">
+                    <div class="w-11 h-11 rounded-xl bg-red-600/20 text-red-500 flex items-center justify-center text-xl mb-3">
+                      <i class="fa-solid fa-film"></i>
+                    </div>
+                    <div class="text-2xl sm:text-3xl font-black text-white">4 Formats</div>
+                    <div class="text-xs sm:text-sm text-slate-400 font-medium mt-1">Reels, Posts, Carousels, Stories</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Highlight Strip of Tools -->
+      <div class="bg-white border-b border-slate-200 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <p class="text-center text-xs font-bold uppercase tracking-widest text-slate-400 mb-6">
+            Core Creative, AI &amp; Tech Stack
+          </p>
+          <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+            <span class="px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-semibold shadow-sm flex items-center gap-2 hover:bg-red-600 transition-colors cursor-default">
+              <i class="fa-solid fa-video text-red-400"></i> Google Flow
+            </span>
+            <span class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-800 border border-slate-200 text-xs sm:text-sm font-semibold flex items-center gap-2 hover:border-red-500 transition-colors cursor-default">
+              <i class="fa-solid fa-sparkles text-red-600"></i> Gemini
+            </span>
+            <span class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-800 border border-slate-200 text-xs sm:text-sm font-semibold flex items-center gap-2 hover:border-red-500 transition-colors cursor-default">
+              <i class="fa-solid fa-robot text-red-600"></i> ChatGPT
+            </span>
+            <span class="px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-semibold shadow-sm flex items-center gap-2 hover:bg-red-600 transition-colors cursor-default">
+              <i class="fa-solid fa-palette text-red-400"></i> Canva
+            </span>
+            <span class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-800 border border-slate-200 text-xs sm:text-sm font-semibold flex items-center gap-2 hover:border-red-500 transition-colors cursor-default">
+              <i class="fa-solid fa-image text-red-600"></i> Adobe Photoshop
+            </span>
+            <span class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-800 border border-slate-200 text-xs sm:text-sm font-semibold flex items-center gap-2 hover:border-red-500 transition-colors cursor-default">
+              <i class="fa-solid fa-pen-nib text-red-600"></i> Adobe Illustrator
+            </span>
+            <span class="px-4 py-2.5 rounded-xl bg-red-50 text-red-700 border border-red-200 text-xs sm:text-sm font-semibold flex items-center gap-2 hover:bg-red-600 hover:text-white transition-colors cursor-default">
+              <i class="fa-solid fa-code"></i> HTML5 / CSS3 / JS / PHP / MySQL
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Highlights Section -->
+      <div class="bg-grid-pattern py-16 md:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-2xl mx-auto mb-12">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Explore My Portfolio</h2>
+            <p class="text-slate-600 mt-2">Dedicated pages for every part of my work, services, experience, and contact details.</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 perspective-1000">
+            <div onclick="navigateTo('work')" class="tilt-card cursor-pointer bg-white border border-slate-200 hover:border-red-500 rounded-2xl p-8 shadow-md group">
+              <div class="tilt-inner">
+                <div class="w-14 h-14 rounded-2xl bg-red-600 text-white flex items-center justify-center text-2xl mb-5 shadow-lg shadow-red-600/25">
+                  <i class="fa-solid fa-photo-film"></i>
+                </div>
+                <h3 class="text-xl font-bold text-slate-900 group-hover:text-red-600 transition-colors">My Work Folders</h3>
+                <p class="text-slate-600 text-sm mt-2 leading-relaxed">Browse Videos &amp; AI Animation (KHI TOONS PK, Nexus, Zelvix), Graphic Posts, and interactive Carousels.</p>
+                <div class="mt-4 text-red-600 font-bold text-sm flex items-center gap-2">Open Showcase <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i></div>
+              </div>
+            </div>
+            <div onclick="navigateTo('services')" class="tilt-card cursor-pointer bg-slate-900 text-white border border-slate-800 hover:border-red-500 rounded-2xl p-8 shadow-md group">
+              <div class="tilt-inner">
+                <div class="w-14 h-14 rounded-2xl bg-red-600 text-white flex items-center justify-center text-2xl mb-5 shadow-lg shadow-red-600/25">
+                  <i class="fa-solid fa-rocket"></i>
+                </div>
+                <h3 class="text-xl font-bold text-white group-hover:text-red-400 transition-colors">Services Offered</h3>
+                <p class="text-slate-300 text-sm mt-2 leading-relaxed">Full-stack social media management, monthly calendars, graphic design, AI video creation, and daily delivery.</p>
+                <div class="mt-4 text-red-400 font-bold text-sm flex items-center gap-2">Explore Services <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i></div>
+              </div>
+            </div>
+            <div onclick="navigateTo('about')" class="tilt-card cursor-pointer bg-white border border-slate-200 hover:border-red-500 rounded-2xl p-8 shadow-md group">
+              <div class="tilt-inner">
+                <div class="w-14 h-14 rounded-2xl bg-slate-900 text-white flex items-center justify-center text-2xl mb-5 shadow-lg">
+                  <i class="fa-solid fa-id-card"></i>
+                </div>
+                <h3 class="text-xl font-bold text-slate-900 group-hover:text-red-600 transition-colors">About &amp; Timeline</h3>
+                <p class="text-slate-600 text-sm mt-2 leading-relaxed">Experience at Nexus Publishing House, Zelvix Tech, BrightCode Solutions (USA), education &amp; skills.</p>
+                <div class="mt-4 text-red-600 font-bold text-sm flex items-center gap-2">Read Profile <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PAGE 2: MY WORK (Dedicated Portfolio Showcase)            -->
+    <!-- ========================================================= -->
+    <section id="page-work" class="page-view">
+      <!-- Page Header Banner -->
+      <div class="bg-slate-900 text-white py-14 border-b-4 border-red-600">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <span class="inline-block px-3 py-1 rounded-full bg-red-600/20 border border-red-500/40 text-red-400 text-xs font-bold uppercase tracking-wider mb-3">
+            Portfolio Showcase
+          </span>
+          <h1 class="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight">My Work</h1>
+          <p class="text-slate-300 mt-3 max-w-2xl mx-auto text-sm sm:text-base">
+            Explore my work organized into folders: Videos &amp; AI Animation, Graphic Posts, and Carousels.
+          </p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20">
+        <!-- Folder Filter Tabs -->
+        <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mb-10">
+          <button onclick="filterWork('nexus-videos')" data-folder="nexus-videos" class="folder-tab px-5 sm:px-6 py-3.5 rounded-2xl font-bold text-xs sm:text-sm transition-all duration-200 flex items-center gap-2 bg-red-600 text-white shadow-lg shadow-red-600/25">
+            <i class="fa-solid fa-folder-open"></i> Nexus Videos (5)
+          </button>
+          <button onclick="filterWork('khi-toons')" data-folder="khi-toons" class="folder-tab px-5 sm:px-6 py-3.5 rounded-2xl font-bold text-xs sm:text-sm transition-all duration-200 flex items-center gap-2 bg-white text-slate-800 border border-slate-200 hover:border-red-500">
+            <i class="fa-solid fa-folder"></i> KHI TOONS PK (4)
+          </button>
+          <button onclick="filterWork('zelvix')" data-folder="zelvix" class="folder-tab px-5 sm:px-6 py-3.5 rounded-2xl font-bold text-xs sm:text-sm transition-all duration-200 flex items-center gap-2 bg-white text-slate-800 border border-slate-200 hover:border-red-500">
+            <i class="fa-solid fa-folder"></i> Zelvix Tech (32 Items)
+          </button>
+          <button onclick="filterWork('nexus-graphics')" data-folder="nexus-graphics" class="folder-tab px-5 sm:px-6 py-3.5 rounded-2xl font-bold text-xs sm:text-sm transition-all duration-200 flex items-center gap-2 bg-white text-slate-800 border border-slate-200 hover:border-red-500">
+            <i class="fa-solid fa-folder"></i> Nexus Posts &amp; Highlights (205 Items)
+          </button>
+          <button onclick="filterWork('nexus-graphics')" data-folder="nexus-graphics" class="folder-tab px-5 sm:px-6 py-3.5 rounded-2xl font-bold text-xs sm:text-sm transition-all duration-200 flex items-center gap-2 bg-white text-slate-800 border border-slate-200 hover:border-red-500">
+            <i class="fa-solid fa-folder"></i> Nexus Posts &amp; Highlights
+          </button>
+        </div>
+
+        <!-- Portfolio Grid -->
+        <div id="work-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+          <!-- Populated dynamically by filterWork() -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PAGE 3: SERVICES                                          -->
+    <!-- ========================================================= -->
+    <section id="page-services" class="page-view">
+      <!-- Page Header Banner -->
+      <div class="bg-slate-900 text-white py-14 border-b-4 border-red-600">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <span class="inline-block px-3 py-1 rounded-full bg-red-600/20 border border-red-500/40 text-red-400 text-xs font-bold uppercase tracking-wider mb-3">
+            What I Offer
+          </span>
+          <h1 class="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight">Services</h1>
+          <p class="text-slate-300 mt-3 max-w-2xl mx-auto text-sm sm:text-base">
+            End-to-end social media management, graphic design, and AI-powered short video creation tailored for growing brands.
+          </p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 perspective-1000">
+          <!-- Service 1 -->
+          <div class="tilt-card bg-white rounded-3xl border border-slate-200 hover:border-red-500 p-7 shadow-md flex flex-col justify-between">
+            <div class="tilt-inner">
+              <div class="w-14 h-14 rounded-2xl bg-red-600 text-white flex items-center justify-center text-2xl mb-5 shadow-lg shadow-red-600/25">
+                <i class="fa-solid fa-share-nodes"></i>
+              </div>
+              <h3 class="text-xl font-extrabold text-slate-900">Complete Social Media Management</h3>
+              <p class="text-slate-600 text-sm mt-2 leading-relaxed">Full handling of Facebook, Instagram, TikTok, LinkedIn, and YouTube accounts with consistent growth strategies.</p>
+            </div>
+            <button onclick="hireForService('Complete Social Media Management')" class="mt-6 w-full py-3 rounded-xl bg-slate-900 hover:bg-red-600 text-white font-bold text-sm transition-colors flex items-center justify-center gap-2">
+              <i class="fa-solid fa-briefcase"></i> Hire Me for This Service
+            </button>
+          </div>
+
+          <!-- Service 2 -->
+          <div class="tilt-card bg-slate-900 text-white rounded-3xl border border-slate-800 hover:border-red-500 p-7 shadow-md flex flex-col justify-between">
+            <div class="tilt-inner">
+              <div class="w-14 h-14 rounded-2xl bg-red-600 text-white flex items-center justify-center text-2xl mb-5 shadow-lg shadow-red-600/25">
+                <i class="fa-solid fa-calendar-days"></i>
+              </div>
+              <h3 class="text-xl font-extrabold text-white">Content Planning &amp; Monthly Calendar</h3>
+              <p class="text-slate-300 text-sm mt-2 leading-relaxed">Strategic monthly content calendars, hooks, scripts, and posting schedules aligned with your brand goals.</p>
+            </div>
+            <button onclick="hireForService('Content Planning & Monthly Calendar')" class="mt-6 w-full py-3 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-sm transition-colors flex items-center justify-center gap-2">
+              <i class="fa-solid fa-briefcase"></i> Hire Me for This Service
+            </button>
+          </div>
+
+          <!-- Service 3 -->
+          <div class="tilt-card bg-white rounded-3xl border border-slate-200 hover:border-red-500 p-7 shadow-md flex flex-col justify-between">
+            <div class="tilt-inner">
+              <div class="w-14 h-14 rounded-2xl bg-slate-900 text-white flex items-center justify-center text-2xl mb-5 shadow-lg">
+                <i class="fa-solid fa-palette"></i>
+              </div>
+              <h3 class="text-xl font-extrabold text-slate-900">Graphic Design</h3>
+              <p class="text-slate-600 text-sm mt-2 leading-relaxed">Clean, brand-consistent social media posts, swipeable carousels, and title-wise Instagram highlight covers.</p>
+            </div>
+            <button onclick="hireForService('Graphic Design (Posts, Carousels, Covers)')" class="mt-6 w-full py-3 rounded-xl bg-slate-900 hover:bg-red-600 text-white font-bold text-sm transition-colors flex items-center justify-center gap-2">
+              <i class="fa-solid fa-briefcase"></i> Hire Me for This Service
+            </button>
+          </div>
+
+          <!-- Service 4 -->
+          <div class="tilt-card bg-white rounded-3xl border border-slate-200 hover:border-red-500 p-7 shadow-md flex flex-col justify-between">
+            <div class="tilt-inner">
+              <div class="w-14 h-14 rounded-2xl bg-red-600 text-white flex items-center justify-center text-2xl mb-5 shadow-lg shadow-red-600/25">
+                <i class="fa-solid fa-clapperboard"></i>
+              </div>
+              <h3 class="text-xl font-extrabold text-slate-900">AI Video Creation &amp; Reel Editing</h3>
+              <p class="text-slate-600 text-sm mt-2 leading-relaxed">Engaging AI-powered short videos and reels featuring motion graphics, subtitles, Google Flow &amp; AI visuals.</p>
+            </div>
+            <button onclick="hireForService('AI Video Creation & Reel Editing')" class="mt-6 w-full py-3 rounded-xl bg-slate-900 hover:bg-red-600 text-white font-bold text-sm transition-colors flex items-center justify-center gap-2">
+              <i class="fa-solid fa-briefcase"></i> Hire Me for This Service
+            </button>
+          </div>
+
+          <!-- Service 5 -->
+          <div class="tilt-card bg-slate-900 text-white rounded-3xl border border-slate-800 hover:border-red-500 p-7 shadow-md flex flex-col justify-between">
+            <div class="tilt-inner">
+              <div class="w-14 h-14 rounded-2xl bg-red-600 text-white flex items-center justify-center text-2xl mb-5 shadow-lg shadow-red-600/25">
+                <i class="fa-solid fa-pen-fancy"></i>
+              </div>
+              <h3 class="text-xl font-extrabold text-white">Reel Covers &amp; Engaging Captions</h3>
+              <p class="text-slate-300 text-sm mt-2 leading-relaxed">Click-worthy reel covers and persuasive captions written to maximize reach, saves, and DMs.</p>
+            </div>
+            <button onclick="hireForService('Reel Covers & Engaging Captions')" class="mt-6 w-full py-3 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-sm transition-colors flex items-center justify-center gap-2">
+              <i class="fa-solid fa-briefcase"></i> Hire Me for This Service
+            </button>
+          </div>
+
+          <!-- Service 6 -->
+          <div class="tilt-card bg-white rounded-3xl border border-slate-200 hover:border-red-500 p-7 shadow-md flex flex-col justify-between">
+            <div class="tilt-inner">
+              <div class="w-14 h-14 rounded-2xl bg-slate-900 text-white flex items-center justify-center text-2xl mb-5 shadow-lg">
+                <i class="fa-solid fa-bolt"></i>
+              </div>
+              <h3 class="text-xl font-extrabold text-slate-900">Daily Content Delivery</h3>
+              <p class="text-slate-600 text-sm mt-2 leading-relaxed">Reliable daily output across 4 formats: Reels, Posts, Carousels, and Stories to keep your brand active every day.</p>
+            </div>
+            <button onclick="hireForService('Daily Content Delivery')" class="mt-6 w-full py-3 rounded-xl bg-slate-900 hover:bg-red-600 text-white font-bold text-sm transition-colors flex items-center justify-center gap-2">
+              <i class="fa-solid fa-briefcase"></i> Hire Me for This Service
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PAGE 4: ABOUT                                             -->
+    <!-- ========================================================= -->
+    <section id="page-about" class="page-view">
+      <!-- Page Header Banner -->
+      <div class="bg-slate-900 text-white py-14 border-b-4 border-red-600">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <span class="inline-block px-3 py-1 rounded-full bg-red-600/20 border border-red-500/40 text-red-400 text-xs font-bold uppercase tracking-wider mb-3">
+            Profile &amp; Experience
+          </span>
+          <h1 class="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight">About Me</h1>
+          <p class="text-slate-300 mt-3 max-w-2xl mx-auto text-sm sm:text-base">
+            Social Media Manager, Graphic Designer &amp; AI Video Creator based in Karachi, Pakistan. Languages: English &amp; Urdu.
+          </p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20 space-y-16">
+        <!-- Experience Timeline -->
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mb-8 flex items-center gap-3">
+            <span class="w-10 h-10 rounded-xl bg-red-600 text-white flex items-center justify-center text-lg"><i class="fa-solid fa-briefcase"></i></span>
+            Experience Timeline
+          </h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:border-red-500 transition-colors">
+              <span class="inline-block px-3 py-1 rounded-full bg-red-100 text-red-700 text-xs font-bold mb-2">6 Months – Present • Remote</span>
+              <h3 class="text-lg font-extrabold text-slate-900">Social Media Manager — Nexus Publishing House</h3>
+              <p class="text-sm text-slate-600 mt-2 leading-relaxed">Pre-primary to secondary educational publisher in Karachi (11 years). Managing 5 platforms, 5-part Brand Introduction video series, post redesigns &amp; Instagram highlights.</p>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:border-red-500 transition-colors">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold mb-2">Freelance Client • Pakistan</span>
+              <h3 class="text-lg font-extrabold text-slate-900">Zelvix Tech (@zelvixtech)</h3>
+              <p class="text-sm text-slate-600 mt-2 leading-relaxed">Web Dev &amp; Marketing Agency. Designing Instagram posts, carousels, and editing reels with hooks, captions, and motion graphics.</p>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:border-red-500 transition-colors">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold mb-2">Own Channel</span>
+              <h3 class="text-lg font-extrabold text-slate-900">KHI TOONS PK (@khitoonspk)</h3>
+              <p class="text-sm text-slate-600 mt-2 leading-relaxed">Funny 3D AI-animated cartoon videos (Lomdi Bhai series in a Pakistani bazaar setting) on YouTube, Instagram &amp; TikTok.</p>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:border-red-500 transition-colors">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold mb-2">2025 • 4 Weeks (Remote Intern)</span>
+              <h3 class="text-lg font-extrabold text-slate-900">BrightCode Solutions — Austin, Texas, USA</h3>
+              <p class="text-sm text-slate-600 mt-2 leading-relaxed">Software Development Intern working remotely on real-world development workflows and collaboration.</p>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:border-red-500 transition-colors">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold mb-2">Other Client</span>
+              <h3 class="text-lg font-extrabold text-slate-900">Pakistani Travel Agency</h3>
+              <p class="text-sm text-slate-600 mt-2 leading-relaxed">Umrah-first content references, planning, and promotional design direction for Umrah packages.</p>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:border-red-500 transition-colors">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold mb-2">2020 – 2026 • Volunteer</span>
+              <h3 class="text-lg font-extrabold text-slate-900">Okhai Memon Jamat, Karachi</h3>
+              <p class="text-sm text-slate-600 mt-2 leading-relaxed">Active community volunteer supporting community initiatives and events over 6 years.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Education & Skills -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+          <!-- Education -->
+          <div class="bg-slate-900 text-white rounded-3xl p-8 shadow-xl border-b-4 border-red-600">
+            <h2 class="text-2xl font-black mb-6 flex items-center gap-3">
+              <i class="fa-solid fa-graduation-cap text-red-500"></i> Education &amp; Training
+            </h2>
+            <div class="space-y-5">
+              <div class="border-l-2 border-red-500 pl-4">
+                <div class="text-xs font-bold text-red-400">2026 – 2027 (Enrolled)</div>
+                <div class="font-bold text-base">Intermediate (Commerce) — CAMS College</div>
+              </div>
+              <div class="border-l-2 border-red-500 pl-4">
+                <div class="text-xs font-bold text-red-400">2025 – 2026</div>
+                <div class="font-bold text-base">Full-Stack Development Certification — Aptech</div>
+              </div>
+              <div class="border-l-2 border-red-500 pl-4">
+                <div class="text-xs font-bold text-red-400">Completed</div>
+                <div class="font-bold text-base">Graphic Designing Course — Arena Multimedia</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Categorized Skills -->
+          <div class="bg-white rounded-3xl border border-slate-200 p-8 shadow-md">
+            <h2 class="text-2xl font-black text-slate-900 mb-6 flex items-center gap-3">
+              <i class="fa-solid fa-layer-group text-red-600"></i> Skills &amp; Tools
+            </h2>
+            <div class="space-y-4">
+              <div>
+                <div class="text-xs font-bold text-slate-400 uppercase mb-2">Social Media &amp; AI Tools</div>
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-3 py-1.5 rounded-xl bg-red-50 text-red-700 text-xs font-bold">Social Media Management</span>
+                  <span class="px-3 py-1.5 rounded-xl bg-red-50 text-red-700 text-xs font-bold">Content Planning</span>
+                  <span class="px-3 py-1.5 rounded-xl bg-red-50 text-red-700 text-xs font-bold">Meta Ads (Basic)</span>
+                  <span class="px-3 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-bold">Google Flow</span>
+                  <span class="px-3 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-bold">Gemini</span>
+                  <span class="px-3 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-bold">ChatGPT</span>
+                </div>
+              </div>
+              <div>
+                <div class="text-xs font-bold text-slate-400 uppercase mb-2">Graphic Design</div>
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-800 text-xs font-bold">Canva</span>
+                  <span class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-800 text-xs font-bold">Adobe Photoshop</span>
+                  <span class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-800 text-xs font-bold">Adobe Illustrator</span>
+                </div>
+              </div>
+              <div>
+                <div class="text-xs font-bold text-slate-400 uppercase mb-2">Web &amp; Tech</div>
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-800 text-xs font-bold">HTML5</span>
+                  <span class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-800 text-xs font-bold">CSS3</span>
+                  <span class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-800 text-xs font-bold">JavaScript</span>
+                  <span class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-800 text-xs font-bold">PHP</span>
+                  <span class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-800 text-xs font-bold">MySQL</span>
+                  <span class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-800 text-xs font-bold">React Native</span>
+                  <span class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-800 text-xs font-bold">Python (Basics)</span>
+                  <span class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-800 text-xs font-bold">Git &amp; GitHub</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PAGE 5: FAQ (Frequently Asked Questions)                  -->
+    <!-- ========================================================= -->
+    <section id="page-faq" class="page-view">
+      <!-- Page Header Banner -->
+      <div class="bg-slate-900 text-white py-14 border-b-4 border-red-600">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <span class="inline-block px-3 py-1 rounded-full bg-red-600/20 border border-red-500/40 text-red-400 text-xs font-bold uppercase tracking-wider mb-3">
+            Got Questions?
+          </span>
+          <h1 class="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight">Frequently Asked Questions</h1>
+          <p class="text-slate-300 mt-3 max-w-2xl mx-auto text-sm sm:text-base">
+            Quick answers about my social media management, graphic design, AI video creation, and hiring process.
+          </p>
+        </div>
+      </div>
+
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20">
+        <div class="space-y-4">
+          <!-- FAQ 1 -->
+          <div class="faq-item bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <button onclick="toggleFaq(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-bold text-slate-900 hover:text-red-600 transition-colors">
+              <span>Which platforms do you manage?</span>
+              <i class="fa-solid fa-chevron-down text-red-600 transition-transform duration-200"></i>
+            </button>
+            <div class="faq-answer hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+              I manage <strong>Facebook, Instagram, TikTok, LinkedIn, and YouTube</strong> — covering content planning, daily posting, reels, carousels, stories, captions, and highlight covers.
+            </div>
+          </div>
+
+          <!-- FAQ 2 -->
+          <div class="faq-item bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <button onclick="toggleFaq(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-bold text-slate-900 hover:text-red-600 transition-colors">
+              <span>Are you available for Karachi on-site or remote work?</span>
+              <i class="fa-solid fa-chevron-down text-red-600 transition-transform duration-200"></i>
+            </button>
+            <div class="faq-answer hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+              Yes! I am based in <strong>Karachi, Pakistan</strong> and available for both <strong>on-site roles in Karachi</strong> and <strong>remote freelance or full-time positions</strong> worldwide.
+            </div>
+          </div>
+
+          <!-- FAQ 3 -->
+          <div class="faq-item bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <button onclick="toggleFaq(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-bold text-slate-900 hover:text-red-600 transition-colors">
+              <span>What tools do you use for AI videos and graphic design?</span>
+              <i class="fa-solid fa-chevron-down text-red-600 transition-transform duration-200"></i>
+            </button>
+            <div class="faq-answer hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+              For AI videos and content workflows, I use <strong>Google Flow, Gemini, and ChatGPT</strong>. For graphic design and branding, I use <strong>Canva, Adobe Photoshop, and Adobe Illustrator</strong>.
+            </div>
+          </div>
+
+          <!-- FAQ 4 -->
+          <div class="faq-item bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <button onclick="toggleFaq(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-bold text-slate-900 hover:text-red-600 transition-colors">
+              <span>How do I hire you or send a project inquiry?</span>
+              <i class="fa-solid fa-chevron-down text-red-600 transition-transform duration-200"></i>
+            </button>
+            <div class="faq-answer hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+              Simply click any <strong>"Hire Me"</strong> button or visit the <strong>Contact</strong> page. Fill out the form and you will immediately get buttons to send your inquiry straight to my <strong>WhatsApp (+92-321-9204001)</strong> or <strong>Email (hussaingaba07@gmail.com)</strong>.
+            </div>
+          </div>
+
+          <!-- FAQ 5 -->
+          <div class="faq-item bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <button onclick="toggleFaq(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-bold text-slate-900 hover:text-red-600 transition-colors">
+              <span>Can you handle daily content delivery for my brand?</span>
+              <i class="fa-solid fa-chevron-down text-red-600 transition-transform duration-200"></i>
+            </button>
+            <div class="faq-answer hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+              Yes! I specialize in consistent daily content delivery across 4 formats: <strong>Reels, Posts, Carousels, and Stories</strong>, complete with engaging captions.
+            </div>
+          </div>
+        </div>
+
+        <!-- CTA below FAQ -->
+        <div class="mt-12 bg-slate-900 text-white rounded-3xl p-8 text-center border-b-4 border-red-600 shadow-xl">
+          <h3 class="text-2xl font-black">Still have a question?</h3>
+          <p class="text-slate-300 text-sm mt-2 mb-6">Reach out directly via the inquiry form, WhatsApp, or Email.</p>
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            <button onclick="openInquiryModal('FAQ Question / Inquiry')" class="px-6 py-3 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-sm transition-colors flex items-center gap-2">
+              <i class="fa-solid fa-paper-plane"></i> Open Inquiry Form
+            </button>
+            <button onclick="openWhatsAppChat('Assalam-o-Alaikum Hussain! I have a question from your FAQ page.')" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition-colors flex items-center gap-2">
+              <i class="fa-brands fa-whatsapp text-lg"></i> Chat on WhatsApp
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PAGE 6: CONTACT                                           -->
+    <!-- ========================================================= -->
+    <section id="page-contact" class="page-view">
+      <!-- Page Header Banner -->
+      <div class="bg-slate-900 text-white py-14 border-b-4 border-red-600">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-red-600/20 border border-red-500/40 text-red-400 text-xs font-bold uppercase tracking-wider mb-3">
+            <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+            Available for Karachi On-Site &amp; Remote Work
+          </div>
+          <h1 class="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight">Contact Me</h1>
+          <p class="text-slate-300 mt-3 max-w-2xl mx-auto text-sm sm:text-base">
+            Let's collaborate on your next social media campaign, graphic design system, or AI video project.
+          </p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+          <!-- Direct Contact Cards -->
+          <div class="lg:col-span-5 space-y-5">
+            <h2 class="text-2xl font-black text-slate-900 mb-4">Direct Contact</h2>
+
+            <!-- Phone / WhatsApp -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-emerald-500 transition-colors">
+              <div class="flex items-center gap-4">
+                <div class="w-12 h-12 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-xl flex-shrink-0">
+                  <i class="fa-brands fa-whatsapp"></i>
+                </div>
+                <div>
+                  <div class="text-xs font-bold text-slate-400 uppercase">Phone / WhatsApp</div>
+                  <div class="font-bold text-slate-900 text-sm sm:text-base">+92-321-9204001</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 flex-shrink-0">
+                <button onclick="openWhatsAppChat('Assalam-o-Alaikum Hussain! I found your contact on your portfolio website.')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-colors flex items-center gap-1.5">
+                  <i class="fa-brands fa-whatsapp"></i> Chat
+                </button>
+                <button onclick="copyText('+92-321-9204001', 'Phone number copied!')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-red-600 hover:text-white text-slate-700 text-xs font-bold transition-colors">
+                  <i class="fa-regular fa-copy mr-1"></i> Copy
+                </button>
+              </div>
+            </div>
+
+            <!-- Email -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-red-500 transition-colors">
+              <div class="flex items-center gap-4 min-w-0">
+                <div class="w-12 h-12 rounded-xl bg-slate-900 text-white flex items-center justify-center text-xl flex-shrink-0">
+                  <i class="fa-solid fa-envelope"></i>
+                </div>
+                <div class="min-w-0">
+                  <div class="text-xs font-bold text-slate-400 uppercase">Email</div>
+                  <div class="font-bold text-slate-900 text-sm sm:text-base truncate">hussaingaba07@gmail.com</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 flex-shrink-0">
+                <button onclick="openEmailApp('Portfolio Inquiry', 'Assalam-o-Alaikum Hussain,\n\nI visited your portfolio and would like to connect with you.')" class="px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-bold transition-colors flex items-center gap-1.5">
+                  <i class="fa-solid fa-envelope"></i> Email
+                </button>
+                <button onclick="copyText('hussaingaba07@gmail.com', 'Email address copied!')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-red-600 hover:text-white text-slate-700 text-xs font-bold transition-colors">
+                  <i class="fa-regular fa-copy mr-1"></i> Copy
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Contact Form -->
+          <div class="lg:col-span-7">
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-lg p-6 sm:p-10">
+              <h2 class="text-2xl font-black text-slate-900 mb-2">Send a Message</h2>
+              <p class="text-slate-500 text-sm mb-6">Fill out the form below and I will get back to you promptly.</p>
+
+              <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-2">Full Name *</label>
+                    <input type="text" id="form-name" required placeholder="Your Name" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-red-600 focus:border-red-600 text-sm" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-2">Email Address *</label>
+                    <input type="email" id="form-email" required placeholder="you@example.com" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-red-600 focus:border-red-600 text-sm" />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-2">Phone / WhatsApp *</label>
+                    <input type="tel" id="form-phone" required placeholder="+92-3XX-XXXXXXX" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-red-600 focus:border-red-600 text-sm" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-2">Service / Role *</label>
+                    <select id="form-subject" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-red-600 focus:border-red-600 text-sm bg-white">
+                      <option value="Complete Social Media Management">Complete Social Media Management</option>
+                      <option value="Content Planning & Monthly Calendar">Content Planning & Monthly Calendar</option>
+                      <option value="Graphic Design (Posts, Carousels, Covers)">Graphic Design (Posts, Carousels, Covers)</option>
+                      <option value="AI Video Creation & Reel Editing">AI Video Creation & Reel Editing</option>
+                      <option value="Reel Covers & Engaging Captions">Reel Covers & Engaging Captions</option>
+                      <option value="Daily Content Delivery">Daily Content Delivery</option>
+                      <option value="Full-Time / Remote Job Role">Full-Time / Remote Job Role</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 uppercase mb-2">Message *</label>
+                  <textarea id="form-message" rows="5" required placeholder="Tell me about your brand, project, or job opportunity..." class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-red-600 focus:border-red-600 text-sm resize-none"></textarea>
+                </div>
+
+                <button type="submit" class="w-full py-4 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-base shadow-lg shadow-red-600/25 transition-all flex items-center justify-center gap-2">
+                  <i class="fa-solid fa-paper-plane"></i> Send Message
+                </button>
+              </form>
+
+              <!-- Confirmation Card (Shown after Submit) -->
+              <div id="contact-confirmation" class="hidden mt-6 bg-slate-900 text-white rounded-2xl p-6 border-2 border-emerald-500 space-y-4">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-full bg-emerald-600 flex items-center justify-center text-white text-lg flex-shrink-0">
+                    <i class="fa-solid fa-check"></i>
+                  </div>
+                  <div>
+                    <h3 class="text-lg font-black">Message Ready to Send!</h3>
+                    <p class="text-xs text-slate-300">Choose how you'd like to forward your inquiry to Hussain immediately:</p>
+                  </div>
+                </div>
+                <div id="contact-summary-preview" class="bg-slate-800 rounded-xl p-3 text-xs text-slate-200 whitespace-pre-wrap max-h-32 overflow-y-auto"></div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <button onclick="sendPreparedViaWhatsApp()" class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition-colors flex items-center justify-center gap-2 shadow-lg shadow-emerald-600/25">
+                    <i class="fa-brands fa-whatsapp text-lg"></i> Open WhatsApp Chat &amp; Send
+                  </button>
+                  <button onclick="sendPreparedViaEmail()" class="w-full py-3.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-sm transition-colors flex items-center justify-center gap-2 shadow-lg shadow-red-600/25">
+                    <i class="fa-solid fa-envelope"></i> Send via Email App
+                  </button>
+                </div>
+                <button onclick="copyPreparedMessage()" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs transition-colors flex items-center justify-center gap-2">
+                  <i class="fa-regular fa-copy"></i> Copy Message
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== QUICK INQUIRY / HIRE ME MODAL ==================== -->
+  <div id="inquiry-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm modal-backdrop" onclick="closeInquiryOnBackdrop(event)">
+    <div class="modal-content bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200 relative p-6 sm:p-8">
+      <button onclick="closeInquiryModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-900 text-white hover:bg-red-600 transition-colors flex items-center justify-center">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="mb-5">
+        <span class="inline-block px-3 py-1 rounded-full bg-red-100 text-red-700 text-[11px] font-bold uppercase tracking-wider mb-2">Quick Inquiry</span>
+        <h3 class="text-2xl font-black text-slate-900">Hire Hussain Ali Gaba</h3>
+        <p class="text-xs text-slate-500 mt-1">Fill out the details below to forward your message directly to WhatsApp or Email.</p>
+      </div>
+
+      <form id="modal-inquiry-form" onsubmit="handleModalInquirySubmit(event)" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Full Name *</label>
+            <input type="text" id="modal-name" required placeholder="Your Name" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-red-600 focus:outline-none text-sm" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Email *</label>
+            <input type="email" id="modal-email" required placeholder="you@example.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-red-600 focus:outline-none text-sm" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Phone / WhatsApp *</label>
+          <input type="tel" id="modal-phone" required placeholder="+92-3XX-XXXXXXX" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-red-600 focus:outline-none text-sm" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Service / Role *</label>
+          <input type="text" id="modal-service" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:ring-2 focus:ring-red-600 focus:outline-none text-sm font-semibold text-slate-900" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Message *</label>
+          <textarea id="modal-message" rows="3" required placeholder="Brief project or role details..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-red-600 focus:outline-none text-sm resize-none"></textarea>
+        </div>
+        <button type="submit" class="w-full py-3.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-sm shadow-lg shadow-red-600/25 transition-all flex items-center justify-center gap-2">
+          <i class="fa-solid fa-paper-plane"></i> Prepare &amp; Send Message
+        </button>
+      </form>
+
+      <!-- Modal Confirmation Card -->
+      <div id="modal-confirmation" class="hidden mt-5 bg-slate-900 text-white rounded-2xl p-5 border-2 border-emerald-500 space-y-3">
+        <div class="flex items-center gap-2.5">
+          <i class="fa-solid fa-circle-check text-emerald-400 text-xl"></i>
+          <h4 class="font-extrabold text-base">Message Ready to Send!</h4>
+        </div>
+        <div class="grid grid-cols-1 gap-2.5">
+          <button onclick="sendPreparedViaWhatsApp()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm flex items-center justify-center gap-2">
+            <i class="fa-brands fa-whatsapp text-lg"></i> Open WhatsApp Chat &amp; Send
+          </button>
+          <button onclick="sendPreparedViaEmail()" class="w-full py-3 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-sm flex items-center justify-center gap-2">
+            <i class="fa-solid fa-envelope"></i> Send via Email App
+          </button>
+          <button onclick="copyPreparedMessage()" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs flex items-center justify-center gap-2">
+            <i class="fa-regular fa-copy"></i> Copy Message
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PROJECT PREVIEW MODAL ==================== -->
+  <div id="project-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm modal-backdrop" onclick="closeProjectOnBackdrop(event)">
+    <div class="modal-content bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200 relative overflow-hidden">
+      <button onclick="closeProjectModal()" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-slate-900/80 text-white hover:bg-red-600 transition-colors flex items-center justify-center">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div id="modal-media-area"></div>
+      <div class="p-6 sm:p-8 space-y-4">
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="modal-badge" class="px-3 py-1 rounded-full bg-red-100 text-red-700 text-xs font-bold uppercase tracking-wider"></span>
+          <span id="modal-client" class="text-xs font-bold text-slate-500"></span>
+        </div>
+        <h3 id="modal-title" class="text-2xl font-black text-slate-900 leading-snug"></h3>
+        <p id="modal-desc" class="text-slate-600 text-sm leading-relaxed"></p>
+        <div id="modal-highlights" class="space-y-2 text-sm text-slate-700 pt-2 border-t border-slate-100"></div>
+        <div class="pt-4 flex flex-wrap gap-3">
+          <button onclick="closeProjectModal(); openInquiryModal('Project Inquiry: ' + document.getElementById('modal-title').textContent)" class="flex-1 py-3 px-5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-sm transition-colors flex items-center justify-center gap-2">
+            <i class="fa-solid fa-briefcase"></i> Request Similar Work
+          </button>
+          <button onclick="closeProjectModal()" class="py-3 px-5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm transition-colors">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FLOATING QUICK-ACTION BAR ==================== -->
+  <div class="fixed bottom-5 right-5 z-40 flex flex-col gap-3">
+    <button onclick="openEmailApp('Portfolio Inquiry', 'Assalam-o-Alaikum Hussain,\n\nI visited your portfolio website and would like to discuss an opportunity.')" title="Direct Email" class="w-13 h-13 p-3.5 rounded-full bg-red-600 hover:bg-red-500 text-white shadow-2xl shadow-red-600/40 hover:scale-110 transition-transform flex items-center justify-center">
+      <i class="fa-solid fa-envelope text-xl"></i>
+    </button>
+    <button onclick="openWhatsAppChat('Assalam-o-Alaikum Hussain! I visited your portfolio website and would like to connect.')" title="Chat on WhatsApp" class="w-13 h-13 p-3.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white shadow-2xl shadow-emerald-600/40 hover:scale-110 transition-transform flex items-center justify-center">
+      <i class="fa-brands fa-whatsapp text-2xl"></i>
+    </button>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="hidden fixed bottom-6 right-6 z-50 bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-2xl border-l-4 border-red-600 flex items-center gap-3 text-sm font-semibold">
+    <i class="fa-solid fa-circle-check text-red-500 text-lg"></i>
+    <span id="toast-message">Action completed!</span>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // Portfolio Data mapped directly to the single Images&Videos/ folder
+    const portfolioItems = [
+      // Folder 1: Nexus Videos
+      {
+        id: 'nex-v1',
+        folder: 'nexus-videos',
+        category: 'Brand Intro Series',
+        client: 'Nexus Publishing House',
+        title: 'Nexus Part 1 — Brand Introduction',
+        shortDesc: 'Official Part 1 video from the 5-part Brand Introduction series for Nexus Publishing House.',
+        fullDesc: 'Complete script writing, pacing, and editing for Nexus Publishing House.',
+        highlights: ['File: Images&Videos/Nexus-Part1.mp4', 'Cover: Images&Videos/Nexus-Part1-Reel-Cover.jpg'],
+        src: 'Images&Videos/Nexus-Part1.mp4',
+        poster: 'Images&Videos/Nexus-Part1-Reel-Cover.jpg',
+        accent: 'from-slate-900 to-red-600',
+        icon: 'fa-book-open-reader',
+        type: 'video'
+      },
+      {
+        id: 'nex-v2',
+        folder: 'nexus-videos',
+        category: 'Brand Intro Series',
+        client: 'Nexus Publishing House',
+        title: 'Nexus Part 2 — Brand Introduction',
+        shortDesc: 'Part 2 showcasing pre-primary to secondary textbook publishing legacy.',
+        fullDesc: 'Part 2 of the 5-part Brand Introduction series.',
+        highlights: ['File: Images&Videos/Nexus-Part2.mp4'],
+        src: 'Images&Videos/Nexus-Part2.mp4',
+        poster: 'Images&Videos/Nexus-Part1-TikTok-Cover.jpg',
+        accent: 'from-red-600 to-slate-900',
+        icon: 'fa-video',
+        type: 'video'
+      },
+      {
+        id: 'nex-v3',
+        folder: 'nexus-videos',
+        category: 'Brand Intro Series',
+        client: 'Nexus Publishing House',
+        title: 'Nexus Part 3 — Brand Introduction',
+        shortDesc: 'Part 3 finalized video highlighting quality educational books.',
+        fullDesc: 'Part 3 of the 5-part Brand Introduction series.',
+        highlights: ['File: Images&Videos/Nexus-Part3.mp4'],
+        src: 'Images&Videos/Nexus-Part3.mp4',
+        poster: 'Images&Videos/Nexus-Part1-Reel-Cover.jpg',
+        accent: 'from-slate-800 to-red-700',
+        icon: 'fa-film',
+        type: 'video'
+      },
+      {
+        id: 'nex-v4',
+        folder: 'nexus-videos',
+        category: 'Brand Intro Series',
+        client: 'Nexus Publishing House',
+        title: 'Nexus Part 4 — Brand Introduction',
+        shortDesc: 'Part 4 video (in review) for Nexus Publishing House social channels.',
+        fullDesc: 'Part 4 of the 5-part Brand Introduction series.',
+        highlights: ['File: Images&Videos/Nexus-Part4.mp4'],
+        src: 'Images&Videos/Nexus-Part4.mp4',
+        poster: 'Images&Videos/Nexus-Part1-TikTok-Cover.jpg',
+        accent: 'from-red-700 to-slate-950',
+        icon: 'fa-clapperboard',
+        type: 'video'
+      },
+      {
+        id: 'nex-v5',
+        folder: 'nexus-videos',
+        category: 'Brand Intro Series',
+        client: 'Nexus Publishing House',
+        title: 'Nexus Part 5 — Brand Introduction',
+        shortDesc: 'Part 5 video (in review) completing the brand intro video series.',
+        fullDesc: 'Part 5 of the 5-part Brand Introduction series.',
+        highlights: ['File: Images&Videos/Nexus-Part5.mp4'],
+        src: 'Images&Videos/Nexus-Part5.mp4',
+        poster: 'Images&Videos/Nexus-Part1-Reel-Cover.jpg',
+        accent: 'from-slate-900 to-red-600',
+        icon: 'fa-play',
+        type: 'video'
+      },
+
+      // Folder 2: KHI TOONS PK
+      {
+        id: 'khi-1',
+        folder: 'khi-toons',
+        category: '3D AI Animation',
+        client: 'KHI TOONS PK (@khitoonspk)',
+        title: 'KHI TOONS — Episode 1',
+        shortDesc: 'Funny 3D AI-animated Pakistani bazaar cartoon reel.',
+        fullDesc: 'Original AI-animated cartoon video from KHI TOONS PK.',
+        highlights: ['File: Images&Videos/KHI-TOONS-Dg76mhrtRbm.mp4'],
+        src: 'Images&Videos/KHI-TOONS-Dg76mhrtRbm.mp4',
+        accent: 'from-red-600 to-slate-900',
+        icon: 'fa-masks-theater',
+        type: 'video'
+      },
+      {
+        id: 'khi-2',
+        folder: 'khi-toons',
+        category: '3D AI Animation',
+        client: 'KHI TOONS PK (@khitoonspk)',
+        title: 'KHI TOONS — Episode 2',
+        shortDesc: 'Lomdi Bhai series 3D cartoon animation video.',
+        fullDesc: 'Original AI-animated cartoon video from KHI TOONS PK.',
+        highlights: ['File: Images&Videos/KHI-TOONS-Dg9p08Vt_4Y.mp4'],
+        src: 'Images&Videos/KHI-TOONS-Dg9p08Vt_4Y.mp4',
+        accent: 'from-slate-900 to-red-600',
+        icon: 'fa-face-laugh-squint',
+        type: 'video'
+      },
+      {
+        id: 'khi-3',
+        folder: 'khi-toons',
+        category: '3D AI Animation',
+        client: 'KHI TOONS PK (@khitoonspk)',
+        title: 'KHI TOONS — Episode 3',
+        shortDesc: 'AI-generated storytelling reel for YouTube, IG & TikTok.',
+        fullDesc: 'Original AI-animated cartoon video from KHI TOONS PK.',
+        highlights: ['File: Images&Videos/KHI-TOONS-DhQ0tUtNn3U.mp4'],
+        src: 'Images&Videos/KHI-TOONS-DhQ0tUtNn3U.mp4',
+        accent: 'from-red-700 to-slate-950',
+        icon: 'fa-wand-magic-sparkles',
+        type: 'video'
+      },
+      {
+        id: 'khi-4',
+        folder: 'khi-toons',
+        category: '3D AI Animation',
+        client: 'KHI TOONS PK (@khitoonspk)',
+        title: 'KHI TOONS — Episode 4 (Special)',
+        shortDesc: 'Full-length high-detail AI-animated cartoon story.',
+        fullDesc: 'Original AI-animated cartoon video from KHI TOONS PK.',
+        highlights: ['File: Images&Videos/KHI-TOONS-DhQtYgxtk0y.mp4'],
+        src: 'Images&Videos/KHI-TOONS-DhQtYgxtk0y.mp4',
+        accent: 'from-slate-800 to-red-700',
+        icon: 'fa-star',
+        type: 'video'
+      },
+
+      // Folder 3: Zelvix Tech (Reels, Posts, Carousels, Highlights)
+      {
+        id: 'zel-r1',
+        folder: 'zelvix',
+        category: 'Zelvix Reel',
+        client: 'Zelvix Tech (@zelvixtech)',
+        title: 'Zelvix Reel 1',
+        shortDesc: 'High-hook Instagram Reel edited with captions & motion graphics.',
+        fullDesc: 'Edited agency reel from Images&Videos/Reel-1.mp4.',
+        highlights: ['File: Images&Videos/Reel-1.mp4'],
+        src: 'Images&Videos/Reel-1.mp4',
+        accent: 'from-slate-900 to-red-600',
+        icon: 'fa-play',
+        type: 'video'
+      },
+      {
+        id: 'zel-r2',
+        folder: 'zelvix',
+        category: 'Zelvix Reel',
+        client: 'Zelvix Tech (@zelvixtech)',
+        title: 'Zelvix Reel 2',
+        shortDesc: 'Marketing agency short-form reel for social growth.',
+        fullDesc: 'Edited agency reel from Images&Videos/Reel-2.mp4.',
+        highlights: ['File: Images&Videos/Reel-2.mp4'],
+        src: 'Images&Videos/Reel-2.mp4',
+        accent: 'from-red-600 to-slate-900',
+        icon: 'fa-play',
+        type: 'video'
+      },
+      {
+        id: 'zel-r3',
+        folder: 'zelvix',
+        category: 'Zelvix Reel',
+        client: 'Zelvix Tech (@zelvixtech)',
+        title: 'Zelvix Reel 3',
+        shortDesc: 'Engaging motion-graphic reel for Zelvix Tech.',
+        fullDesc: 'Edited agency reel from Images&Videos/Reel-3.mp4.',
+        highlights: ['File: Images&Videos/Reel-3.mp4'],
+        src: 'Images&Videos/Reel-3.mp4',
+        accent: 'from-slate-800 to-red-700',
+        icon: 'fa-play',
+        type: 'video'
+      },
+      // Additional Zelvix Account Reels
+      ...[
+        'Zelvix-DdjV9vGMymp.mp4',
+        'Zelvix-DdOZ1TjucSL.mp4',
+        'Zelvix-DdWHp8Uszzb.mp4',
+        'Zelvix-DhItSASuhMA.mp4',
+        'Zelvix-DhLSsewAO16.mp4'
+      ].map((file, idx) => ({
+        id: `zel-ar-${idx + 1}`,
+        folder: 'zelvix',
+        category: 'Zelvix Account Reel',
+        client: 'Zelvix Tech (@zelvixtech)',
+        title: `Zelvix Account Reel ${idx + 1}`,
+        shortDesc: 'Published reel from the official @zelvixtech Instagram account.',
+        fullDesc: `Video file: Images&Videos/${file}`,
+        highlights: [`File: Images&Videos/${file}`],
+        src: `Images&Videos/${file}`,
+        accent: 'from-slate-900 to-red-600',
+        icon: 'fa-play',
+        type: 'video'
+      })),
+      {
+        id: 'zel-p1',
+        folder: 'zelvix',
+        category: 'Graphic Post',
+        client: 'Zelvix Tech (@zelvixtech)',
+        title: 'Zelvix Post 1',
+        shortDesc: 'Designed Instagram brand post for Zelvix Tech.',
+        fullDesc: 'Graphic post from Images&Videos/Post-1.png.',
+        highlights: ['File: Images&Videos/Post-1.png'],
+        src: 'Images&Videos/Post-1.png',
+        accent: 'from-slate-900 to-slate-800',
+        icon: 'fa-image',
+        type: 'image'
+      },
+      {
+        id: 'zel-p2',
+        folder: 'zelvix',
+        category: 'Graphic Post',
+        client: 'Zelvix Tech (@zelvixtech)',
+        title: 'Zelvix Post 2',
+        shortDesc: 'Modern tech & marketing post design.',
+        fullDesc: 'Graphic post from Images&Videos/Post-2.png.',
+        highlights: ['File: Images&Videos/Post-2.png'],
+        src: 'Images&Videos/Post-2.png',
+        accent: 'from-slate-900 to-red-700',
+        icon: 'fa-image',
+        type: 'image'
+      },
+      {
+        id: 'zel-p3',
+        folder: 'zelvix',
+        category: 'Graphic Post',
+        client: 'Zelvix Tech (@zelvixtech)',
+        title: 'Zelvix Post 3',
+        shortDesc: 'Promotional agency post for Instagram & LinkedIn.',
+        fullDesc: 'Graphic post from Images&Videos/Post-3.png.',
+        highlights: ['File: Images&Videos/Post-3.png'],
+        src: 'Images&Videos/Post-3.png',
+        accent: 'from-red-600 to-slate-900',
+        icon: 'fa-image',
+        type: 'image'
+      },
+      {
+        id: 'zel-c1',
+        folder: 'zelvix',
+        category: 'Carousel (4 Slides)',
+        client: 'Zelvix Tech (@zelvixtech)',
+        title: 'Zelvix Carousel 1',
+        shortDesc: 'Swipeable 4-slide Instagram carousel.',
+        fullDesc: '4-slide carousel from Images&Videos/Carousel-1.',
+        highlights: ['Slides 1–4 included'],
+        src: 'Images&Videos/Carousel-1-slide-1.png',
+        slides: [
+          'Images&Videos/Carousel-1-slide-1.png',
+          'Images&Videos/Carousel-1-slide-2.png',
+          'Images&Videos/Carousel-1-slide-3.png',
+          'Images&Videos/Carousel-1-slide-4.png'
+        ],
+        accent: 'from-slate-900 to-red-600',
+        icon: 'fa-layer-group',
+        type: 'carousel-img'
+      },
+      {
+        id: 'zel-c2',
+        folder: 'zelvix',
+        category: 'Carousel (4 Slides)',
+        client: 'Zelvix Tech (@zelvixtech)',
+        title: 'Zelvix Carousel 2',
+        shortDesc: 'Swipeable 4-slide marketing carousel.',
+        fullDesc: '4-slide carousel from Images&Videos/Carousel-2.',
+        highlights: ['Slides 1–4 included'],
+        src: 'Images&Videos/Carousel-2-slide-1.png',
+        slides: [
+          'Images&Videos/Carousel-2-slide-1.png',
+          'Images&Videos/Carousel-2-slide-2.png',
+          'Images&Videos/Carousel-2-slide-3.png',
+          'Images&Videos/Carousel-2-slide-4.png'
+        ],
+        accent: 'from-red-600 to-slate-900',
+        icon: 'fa-layer-group',
+        type: 'carousel-img'
+      },
+      {
+        id: 'zel-c3',
+        folder: 'zelvix',
+        category: 'Carousel (4 Slides)',
+        client: 'Zelvix Tech (@zelvixtech)',
+        title: 'Zelvix Carousel 3',
+        shortDesc: 'Swipeable 4-slide web dev agency carousel.',
+        fullDesc: '4-slide carousel from Images&Videos/Carousel-3.',
+        highlights: ['Slides 1–4 included'],
+        src: 'Images&Videos/Carousel-3-slide-1.png',
+        slides: [
+          'Images&Videos/Carousel-3-slide-1.png',
+          'Images&Videos/Carousel-3-slide-2.png',
+          'Images&Videos/Carousel-3-slide-3.png',
+          'Images&Videos/Carousel-3-slide-4.png'
+        ],
+        accent: 'from-slate-800 to-red-700',
+        icon: 'fa-layer-group',
+        type: 'carousel-img'
+      },
+      // Zelvix Highlight Covers (Highlight-1 to Highlight-5)
+      ...[1, 2, 3, 4, 5].map(num => ({
+        id: `zel-h-${num}`,
+        folder: 'zelvix',
+        category: 'Highlight Cover',
+        client: 'Zelvix Tech (@zelvixtech)',
+        title: `Zelvix Highlight ${num}`,
+        shortDesc: 'Custom Instagram highlight cover for Zelvix Tech.',
+        fullDesc: `Highlight cover from Images&Videos/Highlight-${num}.png.`,
+        highlights: [`File: Images&Videos/Highlight-${num}.png`],
+        src: `Images&Videos/Highlight-${num}.png`,
+        accent: 'from-slate-900 to-red-600',
+        icon: 'fa-circle-dot',
+        type: 'image'
+      })),
+      // Zelvix Account Post Thumbnails (13 webp files)
+      ...[
+        'ddeinyem2sx.webp', 'ddjv9vgmymp.webp', 'ddjwkpacxvs.webp',
+        'ddoz1tjucsl.webp', 'ddwhp8uszzb.webp', 'dhia3vcaguc.webp',
+        'dhijd8ladut.webp', 'dhitsasuhma.webp', 'dhk9jcaaciv.webp',
+        'dhkpcpva9o1.webp', 'dhlssewao16.webp', 'dhniqd0ajeb.webp',
+        'dhnlropgduq.webp'
+      ].map((file, idx) => ({
+        id: `zel-th-${idx + 1}`,
+        folder: 'zelvix',
+        category: 'Account Post',
+        client: 'Zelvix Tech (@zelvixtech)',
+        title: `Zelvix Post Thumbnail ${idx + 1}`,
+        shortDesc: 'Live Instagram post thumbnail from @zelvixtech.',
+        fullDesc: `Thumbnail file: Images&Videos/${file}`,
+        highlights: [`File: Images&Videos/${file}`],
+        src: `Images&Videos/${file}`,
+        accent: 'from-slate-800 to-slate-900',
+        icon: 'fa-image',
+        type: 'image'
+      })),
+
+      // Folder 4: Nexus Graphic Posts (book-01 to book-157) & All 48 Highlight Covers
+      ...Array.from({ length: 157 }, (_, i) => {
+        const num = String(i + 1).padStart(2, '0');
+        const file = `book-${num}.jpg`;
+        return {
+          id: `nex-b-${num}`,
+          folder: 'nexus-graphics',
+          category: 'Book Post',
+          client: 'Nexus Publishing House',
+          title: `Nexus Book Post ${num}`,
+          shortDesc: 'Educational textbook promotional graphic post.',
+          fullDesc: `From Images&Videos/${file}.`,
+          highlights: [`File: Images&Videos/${file}`],
+          src: `Images&Videos/${file}`,
+          accent: 'from-slate-900 to-red-600',
+          icon: 'fa-book',
+          type: 'image'
+        };
+      }),
+      ...[
+        'Highlight-00-Our-Products.png', 'Highlight-01-Learning-Stars.png',
+        'Highlight-02-Rise-and-Shine.png', 'Highlight-03-Gulshan-e-Urdu.png',
+        'Highlight-04-Little-Mind.png', 'Highlight-05-Right-Track.png',
+        'Highlight-06-Connections.png', 'Highlight-07-All-in-One.png',
+        'Highlight-08-Phonics-Readers.png', 'Highlight-09-Art-Gallery.png',
+        'Highlight-10-Islamiat.png', 'Highlight-11-Nexus-English-Grammar.png',
+        'Highlight-12-First-1000-Words.png', 'Highlight-13-Huzaifa-Guides.png',
+        'Highlight-14-Huzaifa-Elementary-Science.png', 'Highlight-15-New-Generation-Knowledge-Bank.png',
+        'Highlight-16-Grow-with-Numbers.png', 'Highlight-17-ABC-Picture-Book.png',
+        'Highlight-18-My-Reader.png', 'Highlight-19-Teachers-Kit.png',
+        'Highlight-20-My-Rhymes.png', 'Highlight-21-Sindhi-Takhleeqi.png',
+        'Highlight-22-My-Wonder-Numbers.png', 'Highlight-23-My-Wonder-Language.png',
+        'Highlight-24-Children-Rhymes.png', 'Highlight-25-Urdu-Activity-Book.png',
+        'Highlight-26-Modern-Cursive-Writing.png', 'Highlight-27-New-Generation-Social-Studies.png',
+        'Highlight-28-Nursery-Rhymes.png', 'Highlight-29-Primer.png',
+        'Highlight-30-Abdani-Handwriting.png', 'Highlight-31-Urdu-Khushkhati.png',
+        'Highlight-32-My-Computer-Activity.png', 'Highlight-33-Alphabet-Book.png',
+        'Highlight-34-Alphabet-Skills.png', 'Highlight-35-Table-Book.png',
+        'Highlight-36-Drawing-Book.png', 'Highlight-37-Writing-3-in-1.png',
+        'Highlight-38-Junior-Artist.png', 'Highlight-39-Al-Iqbal-Counting.png',
+        'Highlight-40-Our-Reviews.png', 'Highlight-41-School-Reviews.png',
+        'Highlight-42-Our-Story.png', 'Highlight-43-About-Us.png',
+        'Highlight-44-Contact-Us.png', 'Highlight-45-Our-Schools.png',
+        'Highlight-46-Teachers.png', 'Highlight-47-Events.png'
+      ].map((file, idx) => {
+        const cleanTitle = file.replace(/^Highlight-\d+-/, '').replace('.png', '').replace(/-/g, ' ');
+        return {
+          id: `nex-hl-${idx}`,
+          folder: 'nexus-graphics',
+          category: 'Highlight Cover',
+          client: 'Nexus Publishing House',
+          title: `Highlight: ${cleanTitle}`,
+          shortDesc: 'Title-wise Instagram highlight cover for Nexus Publishing House.',
+          fullDesc: `From Images&Videos/${file}.`,
+          highlights: [`File: Images&Videos/${file}`],
+          src: `Images&Videos/${file}`,
+          accent: 'from-slate-900 to-slate-800',
+          icon: 'fa-circle-dot',
+          type: 'image'
+        };
+      })
+    ];
+
+    let currentCarouselSlides = [];
+    let currentSlideIndex = 0;
+
+    // Navigation Logic (True Multi-Page View Switching)
+    function navigateTo(pageId) {
+      document.querySelectorAll('.page-view').forEach(section => {
+        section.classList.remove('active');
+      });
+      const target = document.getElementById(`page-${pageId}`);
+      if (target) target.classList.add('active');
+
+      // Update Desktop Nav Styles
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        if (btn.dataset.nav === pageId) {
+          btn.className = 'nav-link px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-200 bg-red-600 text-white shadow-md shadow-red-600/20';
+        } else {
+          btn.className = 'nav-link px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-200 text-slate-200 hover:bg-slate-800 hover:text-white';
+        }
+      });
+
+      // Update Mobile Nav Styles
+      document.querySelectorAll('.mobile-nav-link').forEach(btn => {
+        if (btn.dataset.nav === pageId) {
+          btn.className = 'mobile-nav-link w-full text-left px-4 py-3 rounded-xl font-semibold text-sm flex items-center gap-3 bg-red-600 text-white';
+        } else {
+          btn.className = 'mobile-nav-link w-full text-left px-4 py-3 rounded-xl font-semibold text-sm flex items-center gap-3 text-slate-200 hover:bg-slate-800';
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Mobile Menu Toggle
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const icon = document.getElementById('mobile-menu-icon');
+      const isHidden = menu.classList.toggle('hidden');
+      icon.className = isHidden ? 'fa-solid fa-bars text-xl' : 'fa-solid fa-xmark text-xl';
+    }
+
+    // Folder Filter for My Work
+    function filterWork(folderName) {
+      document.querySelectorAll('.folder-tab').forEach(tab => {
+        const icon = tab.querySelector('i');
+        if (tab.dataset.folder === folderName) {
+          tab.className = 'folder-tab px-5 sm:px-6 py-3.5 rounded-2xl font-bold text-xs sm:text-sm transition-all duration-200 flex items-center gap-2 bg-red-600 text-white shadow-lg shadow-red-600/25';
+          icon.className = 'fa-solid fa-folder-open';
+        } else {
+          tab.className = 'folder-tab px-5 sm:px-6 py-3.5 rounded-2xl font-bold text-xs sm:text-sm transition-all duration-200 flex items-center gap-2 bg-white text-slate-800 border border-slate-200 hover:border-red-500';
+          icon.className = 'fa-solid fa-folder';
+        }
+      });
+
+      const grid = document.getElementById('work-grid');
+      if (!grid) return;
+      const filtered = portfolioItems.filter(item => item.folder === folderName);
+
+      grid.innerHTML = filtered.map(item => {
+        let previewHtml = '';
+        if (item.type === 'video') {
+          previewHtml = `
+            <div class="h-56 bg-black relative overflow-hidden">
+              <video src="${item.src}" ${item.poster ? `poster="${item.poster}"` : ''} controls preload="metadata" class="w-full h-full object-cover"></video>
+            </div>
+          `;
+        } else {
+          previewHtml = `
+            <div class="h-56 bg-slate-100 relative overflow-hidden group cursor-pointer" onclick="openProjectModal('${item.id}')">
+              <img src="${item.src}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="hidden absolute inset-0 bg-gradient-to-br ${item.accent} text-white flex-col items-center justify-center p-4 text-center">
+                <i class="fa-solid ${item.icon} text-4xl mb-2 opacity-90"></i>
+                <div class="text-xs font-semibold opacity-80">${item.src}</div>
+              </div>
+            </div>
+          `;
+        }
+
+        return `
+        <div class="tilt-card bg-white rounded-3xl border border-slate-200 hover:border-red-500 overflow-hidden shadow-md flex flex-col h-full">
+          ${previewHtml}
+          <div class="p-6 flex flex-col flex-grow justify-between tilt-inner">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="px-2.5 py-1 rounded-full bg-red-50 text-red-700 text-[10px] font-bold uppercase tracking-wider">${item.category}</span>
+                <span class="text-[11px] font-semibold text-slate-400 truncate">${item.client}</span>
+              </div>
+              <h3 class="font-extrabold text-lg text-slate-900 leading-snug">${item.title}</h3>
+              <p class="text-slate-600 text-sm mt-1.5 leading-relaxed">${item.shortDesc}</p>
+            </div>
+            <button onclick="openProjectModal('${item.id}')" class="mt-5 w-full py-2.5 rounded-xl bg-slate-900 hover:bg-red-600 text-white font-bold text-xs transition-colors flex items-center justify-center gap-2">
+              <i class="fa-solid fa-expand"></i> Full View
+            </button>
+          </div>
+        </div>
+      `;
+      }).join('');
+
+      init3DTilt();
+    }
+
+    // Open Project Modal
+    function openProjectModal(itemId) {
+      const item = portfolioItems.find(p => p.id === itemId);
+      if (!item) return;
+
+      document.getElementById('modal-badge').textContent = item.category;
+      document.getElementById('modal-client').textContent = item.client;
+      document.getElementById('modal-title').textContent = item.title;
+      document.getElementById('modal-desc').textContent = item.fullDesc;
+
+      document.getElementById('modal-highlights').innerHTML = item.highlights.map(h => `
+        <div class="flex items-start gap-2.5">
+          <i class="fa-solid fa-circle-check text-red-600 mt-1"></i>
+          <span>${h}</span>
+        </div>
+      `).join('');
+
+      const mediaArea = document.getElementById('modal-media-area');
+
+      if (item.type === 'video') {
+        mediaArea.innerHTML = `
+          <div class="bg-black w-full">
+            <video src="${item.src}" ${item.poster ? `poster="${item.poster}"` : ''} controls autoplay class="w-full max-h-[60vh] mx-auto"></video>
+          </div>
+        `;
+      } else if (item.type === 'carousel-img' && item.slides) {
+        currentCarouselSlides = item.slides;
+        currentSlideIndex = 0;
+        renderCarouselSlideModal();
+      } else {
+        mediaArea.innerHTML = `
+          <div class="bg-slate-950 flex items-center justify-center p-4">
+            <img src="${item.src}" alt="${item.title}" class="max-h-[60vh] w-auto rounded-xl shadow-lg" onerror="this.src='https://placehold.co/800x600/0f172a/ffffff?text=' + encodeURIComponent('${item.title}')" />
+          </div>
+        `;
+      }
+
+      document.getElementById('project-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function renderCarouselSlideModal() {
+      const mediaArea = document.getElementById('modal-media-area');
+      const total = currentCarouselSlides.length;
+      const slideSrc = currentCarouselSlides[currentSlideIndex];
+      mediaArea.innerHTML = `
+        <div class="bg-slate-950 relative flex flex-col items-center justify-center p-4">
+          <img src="${slideSrc}" alt="Slide ${currentSlideIndex + 1}" class="max-h-[55vh] w-auto rounded-xl shadow-lg" />
+          <div class="flex items-center gap-4 mt-4">
+            <button onclick="changeCarouselSlide(-1)" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-red-600 text-white text-xs font-bold transition-colors">
+              <i class="fa-solid fa-chevron-left mr-1"></i> Prev
+            </button>
+            <span class="text-white text-xs font-bold">Slide ${currentSlideIndex + 1} / ${total}</span>
+            <button onclick="changeCarouselSlide(1)" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-red-600 text-white text-xs font-bold transition-colors">
+              Next <i class="fa-solid fa-chevron-right ml-1"></i>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function changeCarouselSlide(direction) {
+      if (!currentCarouselSlides.length) return;
+      currentSlideIndex = (currentSlideIndex + direction + currentCarouselSlides.length) % currentCarouselSlides.length;
+      renderCarouselSlideModal();
+    }
+
+    function closeProjectModal() {
+      document.getElementById('project-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function closeProjectOnBackdrop(e) {
+      if (e.target.id === 'project-modal') closeProjectModal();
+    }
+
+    // Copy to Clipboard Helper
+    function copyText(text, successMsg) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg || 'Copied to clipboard!');
+      } catch (err) {
+        showToast('Could not copy text.');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // Dynamic Client-Side Contact Links (Built Safely in JS)
+    const CONTACT_PHONE = '923219204001';
+    const CONTACT_EMAIL = 'hussaingaba07@gmail.com';
+    let lastPreparedSubject = 'Portfolio Inquiry';
+    let lastPreparedMessage = '';
+
+    function buildWhatsAppUrl(text) {
+      const proto = 'https:' + '//';
+      const host = 'wa' + '.me/';
+      const query = text ? '?text=' + encodeURIComponent(text) : '';
+      return proto + host + CONTACT_PHONE + query;
+    }
+
+    function openWhatsAppChat(text) {
+      const url = buildWhatsAppUrl(text);
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    function openEmailApp(subject, body) {
+      const encodedSubject = encodeURIComponent(subject || 'Portfolio Inquiry');
+      const encodedBody = encodeURIComponent(body || '');
+      // Open Gmail Web Compose directly in a new tab (works reliably even without a desktop mail app)
+      const gmailUrl = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(CONTACT_EMAIL) + '&su=' + encodedSubject + '&body=' + encodedBody;
+      window.open(gmailUrl, '_blank', 'noopener,noreferrer');
+
+      // Also copy email address as a quick backup
+      copyText(CONTACT_EMAIL, 'Opening Gmail... (Email copied: ' + CONTACT_EMAIL + ')');
+    }
+
+    function sendPreparedViaWhatsApp() {
+      openWhatsAppChat(lastPreparedMessage);
+    }
+
+    function sendPreparedViaEmail() {
+      openEmailApp(lastPreparedSubject, lastPreparedMessage);
+    }
+
+    function copyPreparedMessage() {
+      copyText(lastPreparedMessage, 'Prepared message copied!');
+    }
+
+    // Quick Inquiry / Hire Me Modal Controls
+    function openInquiryModal(serviceName) {
+      document.getElementById('modal-service').value = serviceName || 'General Inquiry';
+      document.getElementById('modal-confirmation').classList.add('hidden');
+      document.getElementById('modal-inquiry-form').classList.remove('hidden');
+      document.getElementById('inquiry-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeInquiryModal() {
+      document.getElementById('inquiry-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function closeInquiryOnBackdrop(e) {
+      if (e.target.id === 'inquiry-modal') closeInquiryModal();
+    }
+
+    // Hire Me Button from Services opens Active Modal directly
+    function hireForService(serviceName) {
+      openInquiryModal(serviceName);
+    }
+
+    // Contact Form Submit (Active Dual-Forwarding)
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('form-name').value.trim();
+      const email = document.getElementById('form-email').value.trim();
+      const phone = document.getElementById('form-phone').value.trim();
+      const service = document.getElementById('form-subject').value.trim();
+      const message = document.getElementById('form-message').value.trim();
+      if (!name || !email || !phone || !message) return;
+
+      lastPreparedSubject = `Portfolio Inquiry: ${service} — ${name}`;
+      lastPreparedMessage = `Assalam-o-Alaikum Hussain,\n\n*Name:* ${name}\n*Email:* ${email}\n*Phone/WhatsApp:* ${phone}\n*Service/Role:* ${service}\n\n*Message:*\n${message}`;
+
+      document.getElementById('contact-summary-preview').textContent = lastPreparedMessage;
+      document.getElementById('contact-confirmation').classList.remove('hidden');
+      showToast('Message ready! Choose WhatsApp or Email below.');
+      e.target.reset();
+    }
+
+    // Modal Inquiry Form Submit (Active Dual-Forwarding)
+    function handleModalInquirySubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('modal-name').value.trim();
+      const email = document.getElementById('modal-email').value.trim();
+      const phone = document.getElementById('modal-phone').value.trim();
+      const service = document.getElementById('modal-service').value.trim();
+      const message = document.getElementById('modal-message').value.trim();
+      if (!name || !email || !phone || !message) return;
+
+      lastPreparedSubject = `Service Inquiry: ${service} — ${name}`;
+      lastPreparedMessage = `Assalam-o-Alaikum Hussain,\n\n*Name:* ${name}\n*Email:* ${email}\n*Phone/WhatsApp:* ${phone}\n*Service/Role:* ${service}\n\n*Message:*\n${message}`;
+
+      document.getElementById('modal-inquiry-form').classList.add('hidden');
+      document.getElementById('modal-confirmation').classList.remove('hidden');
+      showToast('Message ready! Forward it via WhatsApp or Email.');
+      e.target.reset();
+    }
+
+    // Toast Notification
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3200);
+    }
+
+    // FAQ Accordion Toggle
+    function toggleFaq(button) {
+      const answer = button.nextElementSibling;
+      const icon = button.querySelector('i');
+      const isHidden = answer.classList.toggle('hidden');
+      icon.style.transform = isHidden ? 'rotate(0deg)' : 'rotate(180deg)';
+    }
+
+    // Smooth 3D Tilt Hover Effect (Local perspective per card to prevent distortion)
+    function init3DTilt() {
+      document.querySelectorAll('.tilt-card').forEach(card => {
+        card.addEventListener('mousemove', e => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const centerX = rect.width / 2;
+          const centerY = rect.height / 2;
+          const rotateX = ((y - centerY) / centerY) * -2.5;
+          const rotateY = ((x - centerX) / centerX) * 2.5;
+          card.style.transform = `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = 'perspective(800px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+        });
+      });
+    }
+
+    // Initialize on Load
+    window.onload = function () {
+      filterWork('nexus-videos');
+      init3DTilt();
+      initCustomCursor();
+    };
+
+    // Unique Custom Desktop Cursor Controller
+    function initCustomCursor() {
+      const dot = document.getElementById('custom-cursor-dot');
+      const ring = document.getElementById('custom-cursor-ring');
+      if (!dot || !ring) return;
+
+      let mouseX = -100, mouseY = -100;
+      let ringX = -100, ringY = -100;
+
+      document.addEventListener('mousemove', e => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        dot.style.left = mouseX + 'px';
+        dot.style.top = mouseY + 'px';
+      });
+
+      function animateRing() {
+        ringX += (mouseX - ringX) * 0.18;
+        ringY += (mouseY - ringY) * 0.18;
+        ring.style.left = ringX + 'px';
+        ring.style.top = ringY + 'px';
+        requestAnimationFrame(animateRing);
+      }
+      animateRing();
+
+      document.addEventListener('mouseover', e => {
+        const interactive = e.target.closest('a, button, input, select, textarea, .tilt-card');
+        if (interactive) {
+          dot.classList.add('hover-active');
+          ring.classList.add('hover-active');
+        } else {
+          dot.classList.remove('hover-active');
+          ring.classList.remove('hover-active');
+        }
+      });
+    }
+  </script>
+</body>
+</html>
